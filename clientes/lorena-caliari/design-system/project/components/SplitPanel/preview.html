@@ -1,5 +1,5 @@
-<!-- @dsCard group="Superfícies" height=620 width=1100 subtitle="Texto e foto em dois quadrados" -->
-<div class="lc-stage" style="background:var(--bg-tint)">
+<!-- @dsCard group="Superfícies" height=1440 width=1100 subtitle="Texto e foto em dois quadrados (desktop e mobile)" -->
+<div class="lc-stage lc-col" style="background:var(--bg-tint);gap:var(--space-8)">
   <section class="lc-split">
     <div class="lc-split__copy">
       <div class="lc-panel__text"><p class="lc-overline"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span>Sobre a Lorena</span></p><h2 class="lc-title">Estética que <span class="lc-hl">respeita</span> quem você é</h2></div>
@@ -12,4 +12,29 @@
   <path d="M150 210c3 18 17 32 35 35-18 3-32 17-35 35-3-18-17-32-35-35 18-3 32-17 35-35z" transform="translate(-30 -70) scale(.6)" style="fill:var(--gold)"/>
 </svg></div>
   </section>
+  <div class="lc-col" style="gap:var(--space-3)">
+    <p class="lc-overline"><span>Mobile · 390px</span></p>
+    <iframe id="lc-split-mobile" title="Prévia mobile do SplitPanel (390px)" width="390" height="720" style="display:block;width:390px;max-width:100%;border:1px solid var(--border-subtle);border-radius:var(--radius-xl);background:var(--bg-tint)"></iframe>
+  </div>
 </div>
+<script>
+(() => {
+  const split = document.querySelector('.lc-split');
+  const frame = document.getElementById('lc-split-mobile');
+  if (!split || !frame) return;
+  const styles = [...document.head.querySelectorAll('link[rel="stylesheet"], style')].map(el => el.outerHTML).join('');
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    const resize = () => {
+      const h = doc.documentElement.scrollHeight;
+      if (h > 0) frame.style.height = h + 'px';
+    };
+    resize();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(resize);
+  });
+  frame.srcdoc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + styles + '<style>body{margin:0;background:var(--bg-tint);}</style></head><body><div class="lc-stage" style="min-height:0;background:var(--bg-tint)">' + split.outerHTML + '</div></body></html>';
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+})();
+</script>

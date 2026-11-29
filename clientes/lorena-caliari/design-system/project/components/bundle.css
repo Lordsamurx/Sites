@@ -136,6 +136,7 @@
   .lc-card__title { font-size: 30px; line-height: 32px; }
   .lc-card__glow { display: none; }
   .lc-split { flex-direction: column; gap: 3px; }
+  .lc-split > * { flex: none; }
   .lc-split__media { border-radius: var(--radius-lg); }
   .lc-split__copy { order: 1; aspect-ratio: auto; min-height: 327px; padding: 39px var(--layout-gutter) var(--layout-gutter); border-radius: var(--radius-lg); }
   .lc-split__copy .lc-panel__foot { margin-top: 40px; gap: 21px; }
