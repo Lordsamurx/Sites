@@ -99,7 +99,7 @@ Dependem da Lorena (não inventar; o site está preparado para receber):
 - **Qualidade do vídeo:** 720p; o arco do hero fica macio em telas retina.
 
 Técnicas:
-- **Bug no design system:** `.lc-split` colapsa no mobile (flex 1 1 0 em coluna). Corrigido só em `site.css` (`.lc-split > * { flex: none }`); falta corrigir em `components/bundle.css` e adicionar quadro mobile na prévia do SplitPanel.
+- **Remendo antigo em `site.css`:** `.lc-split` no mobile já foi corrigido na fonte (`design-system/project/components/bundle.css`, replicado em `site/css/components.css`) com quadro mobile na prévia do `SplitPanel` (PRJ-5). O remendo `.lc-split > * { flex: none; }` em `site/css/site.css` ficou mantido por ora e pode ser removido quando o trabalho local desse arquivo for consolidado.
 - **Fonte:** na Cormorant Garamond o circunflexo minúsculo ("você") fica alto e solto do "e". Testado em novembro de 2026: acento combinante (U+0302), peso 400, `font-feature-settings` e a Cormorant original do Google têm o mesmo desenho. A única saída visual (desenhar o acento com CSS) troca o texto real por "voce", o que prejudica leitor de tela, busca e copiar/colar. Não adotada.
 - **Safari/iOS e Firefox:** não testados nesta rodada (só Chromium). Testar em aparelho antes de publicar, principalmente o hero (canvas e `position: sticky`) e o carrossel (scroll-snap).
 - **Rosto do cartão "Bioestimuladores":** o quadro com pálpebra caída foi trocado; não há retoque de pixel, só seleção de quadros do vídeo.
